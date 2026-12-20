@@ -1,0 +1,20 @@
+{
+  "name": "offline-ai-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local AI with no internet: hardware tiers, model catalogue, pack and install scripts",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
