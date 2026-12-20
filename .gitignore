@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.log
+
+# Never commit model weights or downloaded packs
+*.gguf
+*.safetensors
+*.bin
+pack/
