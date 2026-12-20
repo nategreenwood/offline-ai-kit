@@ -70,7 +70,7 @@ Every model in the catalogue will list its licence. The common families are:
 
 Packing a model into a kit to give away is *redistribution*, so the pack script will copy each model's licence file next to the model.
 
-This repository's own code is under the [MIT licence](LICENSE). That covers the scripts and docs here, not the models: each model keeps its own licence.
+This repository is under the [PolyForm Noncommercial 1.0.0](LICENSE.md) licence. You can use, copy and change it for personal, educational, research or charity use, but not for any commercial purpose, which includes selling it. That covers the scripts and docs here, not the models: each model keeps its own licence.
 
 ## Development
 
