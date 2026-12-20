@@ -70,7 +70,7 @@ Every model in the catalogue will list its licence. The common families are:
 
 Packing a model into a kit to give away is *redistribution*, so the pack script will copy each model's licence file next to the model.
 
-This repository's own licence hasn't been chosen yet.
+This repository's own code is under the [MIT licence](LICENSE). That covers the scripts and docs here, not the models: each model keeps its own licence.
 
 ## Development
 
