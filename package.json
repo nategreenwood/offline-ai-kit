@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Local AI with no internet: hardware tiers, model catalogue, pack and install scripts",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "engines": {
     "node": ">=24"
