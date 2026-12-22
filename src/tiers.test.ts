@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickTier, TIERS } from "./tiers.js";
+import { pickTier, TIERS } from "./tiers.ts";
 
 describe("pickTier", () => {
   it.each([
@@ -30,6 +30,12 @@ describe("pickTier", () => {
       mode: "gpu",
       limit: { maxParamsB: 14 },
     });
+  });
+
+  it("allows for GPUs that report slightly less VRAM than advertised", () => {
+    // nvidia-smi says 12227 MiB for a 12 GB RTX 5070.
+    expect(pickTier({ ramGb: 32, vramGb: 12227 / 1024 })).toMatchObject({ ok: true, mode: "gpu" });
+    expect(pickTier({ ramGb: 32, vramGb: 11 })).toMatchObject({ ok: true, mode: "cpu" });
   });
 
   it("stays on CPU limits when the GPU is too small to help", () => {

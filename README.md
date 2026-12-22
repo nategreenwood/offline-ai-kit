@@ -21,7 +21,7 @@ The idea is simple. While you are online, you *pack* a portable folder: a model 
 Early days. The roadmap below is built one pull request at a time.
 
 - [x] Scaffold: README, hardware tiers, TypeScript toolchain, CI
-- [ ] Hardware probe: detect RAM, CPU and GPU, then recommend a tier
+- [x] Hardware probe: detect RAM, CPU and GPU, then recommend a tier
 - [ ] Model catalogue: curated open-weight models with size, quantization, licence and checksum
 - [ ] Pack-while-online script
 - [ ] Install-while-offline script
@@ -39,11 +39,11 @@ What you can expect to run, by system RAM, at Q4_K_M quantization. The numbers a
 | `16gb` | 16–31 GB | up to ~8B | ~14B with ≥ 8 GB VRAM | 8K tokens |
 | `32gb` | 32 GB + | up to ~14B | ~32B with ≥ 12 GB VRAM | 8K (16K with GPU) |
 
-Operating systems report slightly less RAM than is installed (Windows shows about 15.8 GB on a 16 GB machine), so tier matching allows 1 GB of slack.
+Operating systems report slightly less RAM than is installed (Windows shows about 15.8 GB on a 16 GB machine), so tier matching allows 1 GB of slack. Graphics cards do the same on a smaller scale (a 12 GB RTX 5070 reports 11.94 GB), so VRAM gets 0.25 GB.
 
 Below 8 GB RAM, local chat models are too slow or too small to be worth it, so the kit doesn't target those machines.
 
-The table lives in code in [`src/tiers.ts`](src/tiers.ts), and the hardware probe will use it, so if you change one, change the other.
+The table lives in code in [`src/tiers.ts`](src/tiers.ts), and the hardware probe uses it, so if you change one, change the other.
 
 **Rules of thumb behind the numbers**
 
@@ -51,6 +51,41 @@ The table lives in code in [`src/tiers.ts`](src/tiers.ts), and the hardware prob
 - The runtime needs extra memory on top of the file for the **KV cache**, which grows with the context window.
 - On CPU, speed is limited mostly by **memory bandwidth**, not core count. Expect a few tokens per second for an 8B model on a typical laptop.
 - A GPU helps only if most of the model fits in its VRAM. Layers that don't fit run on the CPU, which slows everything down.
+
+## Hardware probe
+
+Find out what your machine can run:
+
+```bash
+node src/cli.ts           # readable report
+node src/cli.ts --json    # the same data, for scripts
+```
+
+It has no dependencies and needs no internet: Node.js 24.12 or later runs the TypeScript files directly, so you don't need `npm ci` first. Example output:
+
+```
+This machine
+  RAM         31.5 GB
+  CPU         Intel(R) Core(TM) Ultra 7 265KF, 20 threads
+  GPU         NVIDIA GeForce RTX 5070, 11.9 GB VRAM
+
+Recommendation (tier 32gb)
+  Runtime     ollama, cuda backend
+  Start with  ~14B at Q4_K_M (8.0 GB of weights), 16K context, all on the GPU
+  Stretch     ~32B at Q4_K_M (18.2 GB of weights), 16K context, about 39% on the GPU; expect it to be slow
+```
+
+- **Start with** is the largest model, up to the tier's limit, that fits entirely in GPU memory, at the best quantization that fits. Without a suitable GPU, it's the tier's CPU limit at Q4_K_M.
+- **Stretch** is the tier's limit when that is bigger. Part of it runs on the CPU, so it's slower.
+
+| System | GPU memory is read from |
+|---|---|
+| NVIDIA (Windows, Linux) | `nvidia-smi` |
+| Other GPUs on Windows | the display driver's registry key |
+| AMD on Linux | `/sys/class/drm/card*/device/mem_info_vram_total` |
+| Apple Silicon | not read: the GPU shares system RAM, so the CPU-only sizes apply |
+
+Known gaps: Intel GPUs on Linux and NVIDIA machines with unified memory (such as DGX Spark) aren't detected, several GPUs aren't added together, and the memory figures are estimates (weights + KV cache + 0.75 GB of overhead), not measurements. The probe doesn't check that your GPU driver is recent enough for Ollama; see its [hardware support page](https://docs.ollama.com/gpu).
 
 ## What "open-weight" means
 
@@ -74,7 +109,7 @@ This repository is under the [PolyForm Noncommercial 1.0.0](LICENSE.md) licence.
 
 ## Development
 
-Requires Node.js 24 or later.
+Requires Node.js 24.12 or later.
 
 ```bash
 npm ci            # install dev dependencies from the lockfile
