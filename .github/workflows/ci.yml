@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # Before npm ci on purpose: the probe must run with no packages installed.
+      - run: node src/cli.ts --json
       - run: npm ci
       - run: npm run typecheck
       - run: npm test

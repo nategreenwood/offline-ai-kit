@@ -1,9 +1,9 @@
 /**
  * Hardware tiers for running open-weight models offline.
  *
- * This table is the single source of truth for the README's tier table and,
- * later, for the hardware probe script: the probe measures RAM and VRAM, then
- * calls `pickTier` to turn those numbers into a recommendation.
+ * This table is the single source of truth for the README's tier table and
+ * for the hardware probe, which measures RAM and VRAM; `recommend` passes them
+ * to `pickTier`.
  *
  * Sizes assume Q4_K_M quantization (about 4.8 bits per weight, so roughly
  * 0.6 GB of file per billion parameters) plus room for the KV cache, the OS
@@ -67,6 +67,9 @@ export interface MachineSpec {
  */
 export const RAM_TOLERANCE_GB = 1;
 
+/** The same for GPUs: a "12 GB" RTX 5070 reports 12227 MiB, or 11.94 GB. */
+export const VRAM_TOLERANCE_GB = 0.25;
+
 /** Either a recommendation or the reason there isn't one. */
 export type TierResult =
   | {
@@ -93,11 +96,11 @@ export function pickTier(spec: MachineSpec): TierResult {
   if (tier === undefined) {
     return {
       ok: false,
-      reason: `${ramGb} GB RAM is below the ${TIERS[0].minRamGb} GB minimum this kit supports`,
+      reason: `${Number(ramGb.toFixed(1))} GB RAM is below the ${TIERS[0].minRamGb} GB minimum this kit supports`,
     };
   }
 
-  const useGpu = vramGb >= tier.withGpu.minVramGb;
+  const useGpu = vramGb >= tier.withGpu.minVramGb - VRAM_TOLERANCE_GB;
   return {
     ok: true,
     tier,
