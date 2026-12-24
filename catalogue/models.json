@@ -1,0 +1,177 @@
+{
+  "$schema": "./models.schema.json",
+  "models": [
+    {
+      "id": "granite-4.2-3b",
+      "role": "chat",
+      "name": "Granite 4.2 3B",
+      "summary": "Smallest chat model here. Reasoning can be switched off for faster answers.",
+      "paramsB": 3,
+      "contextTokens": 131072,
+      "quant": "Q4_K_M",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "ibm-granite/granite-4.2-3b-GGUF",
+        "revision": "c40945d71cd90f249a56985e8155551a9188dc30",
+        "file": "granite-4.2-3b-Q4_K_M.gguf"
+      },
+      "sizeBytes": 2244011552,
+      "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5"
+    },
+    {
+      "id": "qwen3.5-4b",
+      "role": "chat",
+      "name": "Qwen3.5 4B",
+      "summary": "General chat in many languages, for 8 GB machines.",
+      "paramsB": 4,
+      "contextTokens": 262144,
+      "quant": "Q4_K_M",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "ggml-org/Qwen3.5-4B-GGUF",
+        "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+        "file": "Qwen3.5-4B-Q4_K_M.gguf"
+      },
+      "sizeBytes": 3032091584,
+      "sha256": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14"
+    },
+    {
+      "id": "granite-4.2-8b",
+      "role": "chat",
+      "name": "Granite 4.2 8B",
+      "summary": "Reasoning and tool calling, tested by IBM in 12 languages.",
+      "paramsB": 8,
+      "contextTokens": 131072,
+      "quant": "Q4_K_M",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "ibm-granite/granite-4.2-8b-GGUF",
+        "revision": "40810e10af3567962da08f06a982d795f4238bd5",
+        "file": "granite-4.2-8b-Q4_K_M.gguf"
+      },
+      "sizeBytes": 5347917952,
+      "sha256": "16a9369d0805f80b7377d25d87f937a90c05dc04ad79173a52001e42c9aab311"
+    },
+    {
+      "id": "gemma-4-12b",
+      "role": "chat",
+      "name": "Gemma 4 12B",
+      "summary": "Trained with quantization in mind (QAT), so Q4_0 loses less quality than usual.",
+      "paramsB": 12,
+      "contextTokens": 262144,
+      "quant": "Q4_0",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
+        "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+        "file": "gemma-4-12b-it-qat-q4_0.gguf"
+      },
+      "sizeBytes": 6975879296,
+      "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b"
+    },
+    {
+      "id": "qwen3.8-27b",
+      "role": "chat",
+      "name": "Qwen3.8 27B",
+      "summary": "The most capable model here. Needs 32 GB of RAM and a GPU to be usable.",
+      "paramsB": 27,
+      "contextTokens": 262144,
+      "quant": "Q4_K_M",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "ggml-org/Qwen3.8-27B-GGUF",
+        "revision": "04022f64f79dd60cc01a1916a0021683f6bf5a06",
+        "file": "Qwen3.8-27B-Q4_K_M.gguf"
+      },
+      "sizeBytes": 19403678976,
+      "sha256": "53c76c79094c8f908c185c12a7b341454be014f18bf43f140c4589890657c8cb"
+    },
+    {
+      "id": "qwen2.5-coder-1.5b",
+      "role": "code",
+      "name": "Qwen2.5 Coder 1.5B",
+      "summary": "Small and quick: completions and short snippets.",
+      "paramsB": 1.5,
+      "contextTokens": 32768,
+      "quant": "Q4_K_M",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF",
+        "revision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+        "file": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf"
+      },
+      "sizeBytes": 1117320768,
+      "sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046"
+    },
+    {
+      "id": "qwen2.5-coder-7b",
+      "role": "code",
+      "name": "Qwen2.5 Coder 7B",
+      "summary": "Everyday coding help on a 16 GB machine.",
+      "paramsB": 7,
+      "contextTokens": 131072,
+      "quant": "Q4_K_M",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+        "revision": "13fb94bfda8c8cf22497dc57b78f391a9acb426a",
+        "file": "qwen2.5-coder-7b-instruct-q4_k_m.gguf"
+      },
+      "sizeBytes": 4683073536,
+      "sha256": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c"
+    },
+    {
+      "id": "qwen2.5-coder-14b",
+      "role": "code",
+      "name": "Qwen2.5 Coder 14B",
+      "summary": "The largest coding model here.",
+      "paramsB": 14,
+      "contextTokens": 131072,
+      "quant": "Q4_K_M",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "Qwen/Qwen2.5-Coder-14B-Instruct-GGUF",
+        "revision": "d0a692ef765eefbf2fabb130b3cb2e8917e3d225",
+        "file": "qwen2.5-coder-14b-instruct-q4_k_m.gguf"
+      },
+      "sizeBytes": 8988110272,
+      "sha256": "c1e659736d89ac1065fb495330fb824d94001974a4bfa78e7270e43476a8d940"
+    },
+    {
+      "id": "nomic-embed-text-v1.5",
+      "role": "embedding",
+      "name": "Nomic Embed Text v1.5",
+      "summary": "Tiny, English. Text needs a prefix: search_document: when indexing, search_query: when searching.",
+      "paramsB": 0.137,
+      "dimensions": 768,
+      "contextTokens": 2048,
+      "quant": "Q8_0",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "nomic-ai/nomic-embed-text-v1.5-GGUF",
+        "revision": "0188c9bf409793f810680a5a431e7b899c46104c",
+        "file": "nomic-embed-text-v1.5.Q8_0.gguf"
+      },
+      "sizeBytes": 146146432,
+      "sha256": "3e24342164b3d94991ba9692fdc0dd08e3fd7362e0aacc396a9a5c54a544c3b7"
+    },
+    {
+      "id": "qwen3-embedding-0.6b",
+      "role": "embedding",
+      "name": "Qwen3 Embedding 0.6B",
+      "summary": "Multilingual, with a long context for bigger chunks.",
+      "paramsB": 0.6,
+      "dimensions": 1024,
+      "contextTokens": 32768,
+      "quant": "Q8_0",
+      "licence": "Apache-2.0",
+      "source": {
+        "repo": "Qwen/Qwen3-Embedding-0.6B-GGUF",
+        "revision": "370f27d7550e0def9b39c1f16d3fbaa13aa67728",
+        "file": "Qwen3-Embedding-0.6B-Q8_0.gguf"
+      },
+      "sizeBytes": 639150592,
+      "sha256": "06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439"
+    }
+  ]
+}

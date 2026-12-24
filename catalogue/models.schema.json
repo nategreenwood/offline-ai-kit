@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "offline-ai-kit model catalogue",
+  "type": "object",
+  "required": ["models"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "models": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "oneOf": [{ "$ref": "#/$defs/textModel" }, { "$ref": "#/$defs/embeddingModel" }] }
+    }
+  },
+  "$defs": {
+    "textModel": {
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "required": ["role"],
+      "properties": { "role": { "enum": ["chat", "code"] } },
+      "unevaluatedProperties": false
+    },
+    "embeddingModel": {
+      "type": "object",
+      "$ref": "#/$defs/common",
+      "required": ["role", "dimensions"],
+      "properties": {
+        "role": { "const": "embedding" },
+        "dimensions": {
+          "description": "Length of the vectors it produces. A search index is tied to this number.",
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "common": {
+      "type": "object",
+      "required": [
+        "id", "name", "summary", "paramsB", "contextTokens",
+        "quant", "licence", "source", "sizeBytes", "sha256"
+      ],
+      "properties": {
+        "id": {
+          "description": "Stable name used by the scripts. Lower case, safe as a folder name.",
+          "type": "string",
+          "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "paramsB": {
+          "description": "Size in billions of parameters, as the publisher names the model.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "contextTokens": {
+          "description": "The longest context the GGUF metadata declares, not a recommended setting.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "quant": { "enum": ["Q4_0", "Q4_K_M", "Q8_0"] },
+        "licence": {
+          "description": "SPDX id. An allow-list: only licences that let you hand the files to someone else.",
+          "enum": ["Apache-2.0", "MIT"]
+        },
+        "source": {
+          "type": "object",
+          "required": ["repo", "revision", "file"],
+          "additionalProperties": false,
+          "properties": {
+            "repo": {
+              "description": "Hugging Face repository, owner/name.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*/[A-Za-z0-9][A-Za-z0-9._-]*$"
+            },
+            "revision": {
+              "description": "Full commit hash. Never a branch: main can change after we checked it.",
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "file": {
+              "description": "One complete model: no folders, no shards (-00001-of-00002), no helper files (mmproj-, mtp-).",
+              "type": "string",
+              "pattern": "^(?!mmproj-|mtp-)(?!.*-\\d{5}-of-\\d{5}\\.gguf$)[A-Za-z0-9][A-Za-z0-9._-]*\\.gguf$"
+            }
+          }
+        },
+        "sizeBytes": { "type": "integer", "minimum": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}
