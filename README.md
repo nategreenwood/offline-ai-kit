@@ -62,7 +62,7 @@ Weights come in a few file formats. This kit uses **GGUF**, the single-file form
 
 ## Licence basics
 
-Every model in the catalogue will list its licence. The common families are:
+Every model in the [catalogue](#model-catalogue) lists its licence. The common families are:
 
 - **Permissive (Apache 2.0, MIT):** use, modify and redistribute, including commercially. Keep the licence notice.
 - **Custom "community" licences:** some vendors publish their own terms, often with an acceptable-use policy and sometimes with conditions on very large commercial users or on naming derived models. Read them before you redistribute a model, for example on a USB stick you hand to someone else.
@@ -71,6 +71,44 @@ Every model in the catalogue will list its licence. The common families are:
 Packing a model into a kit to give away is *redistribution*, so the pack script will copy each model's licence file next to the model.
 
 This repository is under the [PolyForm Noncommercial 1.0.0](LICENSE.md) licence. You can use, copy and change it for personal, educational, research or charity use, but not for any commercial purpose, which includes selling it. That covers the scripts and docs here, not the models: each model keeps its own licence.
+
+## Model catalogue
+
+[`catalogue/models.json`](catalogue/models.json) lists the models the kit can pack. Each entry records the exact file, its size, its licence and its SHA-256.
+
+| Id | Role | File size | Quant |
+|---|---|---|---|
+| `granite-4.2-3b` | chat | 2.2 GB | Q4_K_M |
+| `qwen3.5-4b` | chat | 3.0 GB | Q4_K_M |
+| `granite-4.2-8b` | chat | 5.3 GB | Q4_K_M |
+| `gemma-4-12b` | chat | 7.0 GB | Q4_0 |
+| `qwen3.8-27b` | chat | 19.4 GB | Q4_K_M |
+| `qwen2.5-coder-1.5b` | code | 1.1 GB | Q4_K_M |
+| `qwen2.5-coder-7b` | code | 4.7 GB | Q4_K_M |
+| `qwen2.5-coder-14b` | code | 9.0 GB | Q4_K_M |
+| `nomic-embed-text-v1.5` | embedding | 0.1 GB | Q8_0 |
+| `qwen3-embedding-0.6b` | embedding | 0.6 GB | Q8_0 |
+
+The largest model that fits each hardware tier:
+
+| Tier | Chat, CPU only | Chat, with a GPU | Code, CPU only | Code, with a GPU |
+|---|---|---|---|---|
+| `8gb` | `qwen3.5-4b` | `granite-4.2-8b` | `qwen2.5-coder-1.5b` | `qwen2.5-coder-7b` |
+| `16gb` | `granite-4.2-8b` | `gemma-4-12b` | `qwen2.5-coder-7b` | `qwen2.5-coder-14b` |
+| `32gb` | `gemma-4-12b` | `qwen3.8-27b` | `qwen2.5-coder-14b` | `qwen2.5-coder-14b` |
+
+Embedding models turn text into vectors for search. They are small enough for every tier.
+
+**What gets in:** a GGUF published by the model's maker or by ggml-org (the llama.cpp project), as a single file, under a licence that allows redistribution. That last rule is why Qwen2.5 Coder 3B is missing: unlike the 1.5B, 7B and 14B, it has a research licence.
+
+**To add or update a model**, copy the commit hash, size and SHA-256 from its Hugging Face page, then run:
+
+```bash
+npm run check               # offline: checks the file against models.schema.json
+npm run catalogue:verify    # online: compares each entry with Hugging Face
+```
+
+`catalogue:verify` reads only metadata and downloads no models. CI doesn't run it, so a Hugging Face outage can't block a pull request. It allows `paramsB` to be 25% off, because publishers round their model names. It doesn't check an embedding model's `dimensions`: take that from the original model's `config.json`.
 
 ## Development
 
